@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ismahan Medjbouri | Premium Portfolio</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <style>
+        :root {
+            --bg: #050505;
+            --card: #111111;
+            --accent: #6366f1;
+            --white: #ffffff;
+            --gray: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background: var(--bg); color: var(--white); overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 25px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(15px);
+        }
+        .lang-btns button {
+            background: transparent; border: 1px solid var(--accent);
+            color: white; padding: 6px 18px; border-radius: 30px;
+            cursor: pointer; margin-left: 10px; font-weight: 600; transition: 0.3s;
+        }
+        .lang-btns button.active { background: var(--accent); box-shadow: 0 0 15px var(--accent); }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 0 10%; gap: 50px; position: relative;
+        }
+        .hero-content { flex: 1; opacity: 0; transform: translateX(-100px); }
+        .hero-image-container { flex: 1; opacity: 0; transform: translateX(100px); text-align: center; }
+        
+        .hero-image {
+            width: 100%; max-width: 380px; border-radius: 40px;
+            border: 2px solid var(--accent); box-shadow: 0 20px 50px rgba(99, 102, 241, 0.2);
+        }
+
+        .hero h1 { font-size: 4.5rem; line-height: 1.1; margin-bottom: 20px; font-weight: 800; }
+        .hero p { font-size: 1.2rem; color: var(--gray); max-width: 500px; margin-bottom: 30px; }
+
+        .socials { display: flex; gap: 15px; }
+        .socials a {
+            width: 50px; height: 50px; border-radius: 50%; background: var(--card);
+            display: flex; align-items: center; justify-content: center; color: white;
+            text-decoration: none; border: 1px solid rgba(255,255,255,0.1); font-size: 1.2rem; transition: 0.3s;
+        }
+        .socials a:hover { background: var(--accent); transform: translateY(-5px); }
+
+        /* Bento Sections */
+        section { padding: 100px 10%; }
+        .section-title { font-size: 2.5rem; margin-bottom: 50px; border-left: 5px solid var(--accent); padding-left: 20px; }
+
+        .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .bento-card {
+            background: var(--card); border-radius: 30px; padding: 40px;
+            border: 1px solid rgba(255,255,255,0.05); transition: 0.4s;
+        }
+        .bento-card:hover { border-color: var(--accent); background: #161616; transform: scale(1.02); }
+        .wide { grid-column: span 2; }
+
+        /* Gallery */
+        .album { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 25px; }
+        .album img { width: 100%; height: 250px; object-fit: cover; border-radius: 15px; cursor: pointer; transition: 0.3s; }
+        .album img:hover { filter: brightness(1.2); }
+
+        .tag {
+            display: inline-block; padding: 6px 15px; border-radius: 10px;
+            background: rgba(99, 102, 241, 0.1); color: var(--accent);
+            margin: 5px; font-size: 0.85rem; font-weight: bold;
+        }
+
+        /* Direction Utility for RTL (Arabic) */
+        [dir="rtl"] .hero-content { transform: translateX(100px); }
+        [dir="rtl"] .hero-image-container { transform: translateX(-100px); }
+        [dir="rtl"] .section-title { border-left: none; border-right: 5px solid var(--accent); padding-left: 0; padding-right: 20px; }
+
+        @media (max-width: 992px) {
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .hero h1 { font-size: 3rem; }
+            .bento { grid-template-columns: 1fr; }
+            .wide { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body dir="ltr">
+
+    <nav>
+        <div style="font-weight: 800; font-size: 1.5rem; color: var(--accent);">ISMAHAN.MEDJBOURI</div>
+        <div class="lang-btns">
+            <button onclick="changeLang('de')" id="de-btn" class="active">DE</button>
+            <button onclick="changeLang('en')" id="en-btn">EN</button>
+            <button onclick="changeLang('ar')" id="ar-btn">العربية</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content" id="hero-text">
+            <h1 id="h-name">Ismahan Medjbouri</h1>
+            <p id="h-bio">KI-Masterstudentin, angehende Expertin für Softwareentwicklung und technische Führung in der Gemeinschaft.</p>
+            <div class="socials">
+                <a href="https://www.linkedin.com/in/ismahan-medjbouri-a9430b312?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="mailto:medjbouriismahan@gmail.com"><i class="far fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="hero-image-container" id="hero-img">
+            <img src="7.jpg" class="hero-image" alt="Ismahan Medjbouri">
+        </div>
+    </section>
+
+    <section id="projects-section">
+        <h2 class="section-title" id="t-proj">Akademische & Tech-Projekte</h2>
+        <div class="bento">
+            <div class="bento-card wide">
+                <i class="fas fa-glasses" style="color: var(--accent); font-size: 2rem; margin-bottom: 15px;"></i>
+                <h3 id="p1-title">KI-gestützte Brille für Gebärdensprache</h3>
+                <p id="p1-desc">Master-Abschlussprojekt: Entwicklung einer intelligenten Brille, die Computer Vision nutzt, um Gebärdensprache in Echtzeit in Ton zu übersetzen.</p>
+                <div style="margin-top: 10px;">
+                    <span class="tag">AI</span> <span class="tag">Computer Vision</span> <span class="tag">Python</span>
+                </div>
+            </div>
+            <div class="bento-card">
+                <i class="fas fa-fire" style="color: var(--accent); font-size: 2rem; margin-bottom: 15px;"></i>
+                <h3 id="p2-title">Brandentdeckungs-App</h3>
+                <p id="p2-desc">Intelligente Lösung zur Brandfrüherkennung mittels Bildverarbeitung und Sofortbenachrichtigung.</p>
+                <div style="margin-top: 10px;">
+                    <span class="tag">Mobile App</span> <span class="tag">Deep Learning</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="edu-section">
+        <h2 class="section-title" id="t-edu">Bildungsweg</h2>
+        <div class="bento">
+            <div class="bento-card wide">
+                <span class="tag">2023 - 2025</span>
+                <h3 id="m-title">Master in Künstlicher Intelligenz</h3>
+                <p id="m-desc">Universität Skikda - Fokus auf die Entwicklung intelligenter Systeme für Menschen mit besonderen Bedürfnissen.</p>
+            </div>
+            <div class="bento-card">
+                <span class="tag">2020 - 2023</span>
+                <h3 id="e-title">Ingenieur für Informationssysteme</h3>
+                <p id="e-desc">Spezialisierung auf Software Engineering und Aufbau fortschrittlicher Datenbanken.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="exp-section">
+        <h2 class="section-title" id="t-exp">Erfahrung & Engagement</h2>
+        <div class="bento">
+            <div class="bento-card wide">
+                <h3 id="club-h">Skikda I-Tech Club (Vizepräsidentin)</h3>
+                <p id="club-p">Leitung des technischen Teams, Organisation von Hackathons und Förderung der Programmierkenntnisse von Studenten.</p>
+                <div class="album">
+                    <img src="1.jpg" alt="Activity">
+                    <img src="2.jpg" alt="Activity">
+                    <img src="3.jpg" alt="Activity">
+                    <img src="4.jpg" alt="Activity">
+                    <img src="5.jpg" alt="Activity">
+                    <img src="6.jpg" alt="Activity">
+                    <img src="8.jpg" alt="Activity">
+                    <img src="9.jpg" alt="Activity">
+                    <img src="10.jpg" alt="Activity">
+                </div>
+            </div>
+            <div class="bento-card">
+                <h3 id="kids-h">Technologieverein für Kinderbildung</h3>
+                <p id="kids-p">Vizepräsidentin: Vermittlung von Robotik und Programmierung für die junge Generation durch interaktive Methoden.</p>
+                <div class="album">
+                    <img src="8.jpg" alt="Activity">
+                    <img src="9.jpg" alt="Activity">
+                    <img src="10.jpg" alt="Activity">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skill-section">
+        <h2 class="section-title" id="t-skills">Kenntnisse & Sprachen</h2>
+        <div class="bento">
+            <div class="bento-card">
+                <h4 id="s-hard">Technische Fähigkeiten</h4>
+                <div style="margin-top:15px">
+                    <span class="tag">Python</span><span class="tag">Java</span><span class="tag">Flutter</span>
+                    <span class="tag">Dart</span><span class="tag">html</span><span class="tag">css</span>
+                    <span class="tag">UI/UX</span><span class="tag">Git</span><span class="tag">Figma</span>
+                </div>
+            </div>
+            <div class="bento-card">
+                <h4 id="s-soft">Soft Skills</h4>
+                <div style="margin-top:15px">
+                    <span id="soft-1" class="tag">Führung</span><span id="soft-2" class="tag">Kreativität</span>
+                    <span id="soft-3" class="tag">Teamarbeit</span><span id="soft-4" class="tag">Problemlösung</span>
+                </div>
+            </div>
+            <div class="bento-card">
+                <h4 id="s-lang">Sprachen</h4>
+                <p id="lang-ar">Arabisch (Muttersprache)</p>
+                <p id="lang-en">Englisch (B1-Niveau)</p>
+                <p id="de-txt">Deutsch (B1-Niveau - In Vorbereitung)</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        window.addEventListener('load', () => {
+            gsap.to("#hero-text", { opacity: 1, x: 0, duration: 1.2, ease: "power4.out" });
+            gsap.to("#hero-img", { opacity: 1, x: 0, duration: 1.2, delay: 0.3, ease: "power4.out" });
+        });
+
+        ScrollReveal().reveal('.bento-card', { 
+            delay: 200, distance: '50px', origin: 'bottom', interval: 150, duration: 1000 
+        });
+
+        const translations = {
+            de: {
+                dir: "ltr", name: "Ismahan Medjbouri", bio: "KI-Masterstudentin, Masterstudentin der Künstlichen Intelligenz mit großem Interesse an intelligenter Softwareentwicklung, Computer Vision und sozial orientierten technologischen Lösungen. Engagiert in technischen Gemeinschaften und motiviert, Technologie sinnvoll und inklusiv einzusetzen.Expertin für Softwareentwicklung und technische Führung in der Gemeinschaft.",
+                projT: "Akademische & Tech-Projekte", p1T: "KI-gestützte Brille für Gebärdensprache", p1D: "Master-Abschlussprojekt: Entwicklung einer intelligenten Brille, die Computer Vision nutzt, um Gebärdensprache in Echtzeit in Ton zu übersetzen.", p2T: "Brandentdeckungs-App", p2D: "Intelligente Lösung zur Brandfrüherkennung mittels Bildverarbeitung und Sofortbenachrichtigung.",
+                edu: "Bildungsweg", m: "Master in Künstlicher Intelligenz", mD: "Universität Skikda - Fokus auf die Entwicklung intelligenter Systeme für Menschen mit besonderen Bedürfnissen.", e: "Ingenieur für Informationssysteme", eD: "Spezialisierung auf Software Engineering und Aufbau fortschrittlicher Datenbanken.",
+                exp: "Erfahrung & Engagement", club: "Skikda I-Tech Club (Vizepräsidentin)", clubP: "Leitung des technischen Teams, Organisation von Hackathons und Förderung der Programmierkenntnisse von Studenten.", kids: "Technologieverein für Kinderbildung", kidsP: "Vizepräsidentin: Vermittlung von Robotik und Programmierung für die junge Generation durch interaktive Methoden.",
+                skills: "Kenntnisse & Sprachen", de: "Deutsch: B1-Niveau (In Vorbereitung)", hard: "Technische Fähigkeiten", soft: "Soft Skills", s1: "Führung", s2: "Kreativität", s3: "Teamarbeit", s4: "Problemlösung", lAr: "Arabisch (Muttersprache)", lEn: "Englisch (Exzellent)"
+            },
+            en: {
+                dir: "ltr", name: "Ismahan Medjbouri", bio: "AI Master's student, promising expert in software development and technical community leadership.",
+                projT: "Academic & Tech Projects", p1T: "AI Sign Language Glasses", p1D: "Master's graduation project: Developing smart glasses using computer vision to translate sign language into voice in real-time.", p2T: "Fire Detection App", p2D: "Smart solution for fire detection using image processing and instant alerts.",
+                edu: "Academic Path", m: "Master in AI", mD: "Skikda University - Focus on developing intelligent systems for people with special needs.", e: "Information Systems Engineer", eD: "Specializing in Software Engineering and building advanced databases.",
+                exp: "Experience & Activities", club: "Skikda I-Tech Club (Vice President)", clubP: "Managing the tech team, organizing hackathons, and developing students' programming skills.", kids: "Tech for Kids Association", kidsP: "Vice President: Teaching robotics and programming to the younger generation through interactive methods.",
+                skills: "Skills & Languages", de: "German: B1 Level (In Progress)", hard: "Technical Skills", soft: "Soft Skills", s1: "Leadership", s2: "Creativity", s3: "Teamwork", s4: "Problem Solving", lAr: "Arabic (Native)", lEn: "English (Excellent)"
+            },
+            ar: {
+                dir: "rtl", name: "إسماهان مجبوري", bio: "طالبة ماجستير في الذكاء الاصطناعي، خبيرة واعدة في تطوير البرمجيات والقيادة التقنية المجتمعية.",
+                projT: "المشاريع الأكاديمية والتقنية", p1T: "نظارات الذكاء الاصطناعي للغة الإشارة", p1D: "مشروع تخرج الماجستير: تطوير نظارات ذكية تستخدم رؤية الحاسوب لترجمة لغة الإشارة إلى صوت مسموع بشكل فوري.", p2T: "تطبيق كشف الحرائق", p2D: "تطوير حل برمجبي ذكي لاكتشاف الحرائق باستخدام تقنيات معالجة الصور والتنبيه الفوري.",
+                edu: "المسار الأكاديمي", m: "ماجستير ذكاء اصطناعي", mD: "جامعة سكيكدة - التركيز على تطوير أنظمة ذكية لخدمة ذوي الاحتياجات الخاصة.", e: "مهندس أنظمة معلومات", eD: "تخصص هندسة البرمجيات وبناء قواعد البيانات المتطورة.",
+                exp: "الخبرات والنشاطات", club: "Skikda I-Tech Club (نائبة الرئيس)", clubP: "إدارة الفريق التقني، تنظيم الهاكاثونات، وتطوير مهارات الطلاب البرمجية.", kids: "جمعية تعليم الأطفال", kidsP: "نائبة الرئيس: تعليم الروبوتات والبرمجة للأجيال الناشئة بطرق تفاعلية.",
+                skills: "المهارات واللغات", de: "الألمانية: مستوى B1 (قيد التحضير)", hard: "المهارات التقنية", soft: "المهارات الشخصية", s1: "القيادة", s2: "الإبداع", s3: "العمل الجماعي", s4: "حل المشكلات", lAr: "العربية (الأم)", lEn: "الإنجليزية (ممتاز)"
+            }
+        };
+
+        function changeLang(lang) {
+            const d = translations[lang];
+            document.documentElement.lang = lang;
+            document.body.dir = d.dir;
+            document.getElementById('h-name').innerText = d.name;
+            document.getElementById('h-bio').innerText = d.bio;
+            
+            document.getElementById('t-proj').innerText = d.projT;
+            document.getElementById('p1-title').innerText = d.p1T;
+            document.getElementById('p1-desc').innerText = d.p1D;
+            document.getElementById('p2-title').innerText = d.p2T;
+            document.getElementById('p2-desc').innerText = d.p2D;
+
+            document.getElementById('t-edu').innerText = d.edu;
+            document.getElementById('m-title').innerText = d.m;
+            document.getElementById('m-desc').innerText = d.mD;
+            document.getElementById('e-title').innerText = d.e;
+            document.getElementById('e-desc').innerText = d.eD;
+
+            document.getElementById('t-exp').innerText = d.exp;
+            document.getElementById('club-h').innerText = d.club;
+            document.getElementById('club-p').innerText = d.clubP;
+            document.getElementById('kids-h').innerText = d.kids;
+            document.getElementById('kids-p').innerText = d.kidsP;
+
+            document.getElementById('t-skills').innerText = d.skills;
+            document.getElementById('s-hard').innerText = d.hard;
+            document.getElementById('s-soft').innerText = d.soft;
+            document.getElementById('soft-1').innerText = d.s1;
+            document.getElementById('soft-2').innerText = d.s2;
+            document.getElementById('soft-3').innerText = d.s3;
+            document.getElementById('soft-4').innerText = d.s4;
+            document.getElementById('lang-ar').innerText = d.lAr;
+            document.getElementById('lang-en').innerText = d.lEn;
+            document.getElementById('de-txt').innerText = d.de;
+
+            document.querySelectorAll('.lang-btns button').forEach(b => b.classList.remove('active'));
+            document.getElementById(lang + '-btn').classList.add('active');
+        }
+    </script>
+</body>
+</html>
